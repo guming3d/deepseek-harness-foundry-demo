@@ -1,0 +1,12 @@
+.azure/
+.foundry/results/
+**/.env
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+azd-ai-agents-*.log
+logs/
+session*.jsonl
+session*.jsonl.zstd
+zstd-*-win64.zip

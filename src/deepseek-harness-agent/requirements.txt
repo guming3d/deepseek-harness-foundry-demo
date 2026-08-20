@@ -1,0 +1,4 @@
+azure-ai-agentserver-invocations==1.0.0
+deepseek-harness-runtime-bin==0.1.0rc7
+deepseek-harness-sdk==0.1.0rc7
+starlette==1.6.0

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+requiredVersions:
+    extensions:
+        azure.ai.agents: '>=0.1.0-preview'
+name: deepseek-harness-foundry-demo
+services:
+    deepseek-harness-agent:
+        project: ./src/deepseek-harness-agent
+        host: azure.ai.agent
+        language: docker
+        docker:
+            remoteBuild: true
+        config:
+            container:
+                resources:
+                    cpu: "1"
+                    memory: 2Gi
+        container:
+            resources:
+                cpu: "1"
+                memory: 2Gi
+        description: Runs DeepSeek Harness coding tasks through the Foundry invocations protocol.
+        environmentVariables:
+            - name: DEEPSEEK_API_KEY
+              value: ${DEEPSEEK_API_KEY}
+            - name: DEEPSEEK_BASE_URL
+              value: ${DEEPSEEK_BASE_URL}
+            - name: DSH_MODEL
+              value: ${DSH_MODEL}
+            - name: DSH_MAX_TOKENS
+              value: ${DSH_MAX_TOKENS}
+            - name: DSH_TIMEOUT_SECONDS
+              value: ${DSH_TIMEOUT_SECONDS}
+            - name: DSH_SYSTEM_PROMPT
+              value: ${DSH_SYSTEM_PROMPT}
+        kind: hosted
+        name: deepseek-harness-agent
+        protocols:
+            - protocol: invocations
+              version: 1.0.0
+        startupCommand: python main.py
+infra:
+    provider: bicep
+    path: ./infra

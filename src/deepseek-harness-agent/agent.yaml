@@ -1,0 +1,9 @@
+kind: hosted
+name: deepseek-harness-agent
+description: Runs DeepSeek Harness coding tasks through the Foundry invocations protocol.
+protocols:
+    - protocol: invocations
+      version: 1.0.0
+resources:
+    cpu: "1"
+    memory: 2Gi
